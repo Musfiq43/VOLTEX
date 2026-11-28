@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48">
+  <rect width="160" height="48" rx="10" fill="#00A884"/>
+  <g transform="translate(11,11)" fill="#ffffff">
+    <path d="M2 14 L18 4 L14 14 L26 14 L10 25 L14 14 Z"/>
+  </g>
+  <text x="42" y="29" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="17" fill="#ffffff">Steadfast</text>
+</svg>

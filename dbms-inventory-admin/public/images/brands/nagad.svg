@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 48">
+  <defs>
+    <linearGradient id="ng" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7941D"/>
+      <stop offset="100%" stop-color="#ED1C24"/>
+    </linearGradient>
+  </defs>
+  <rect width="140" height="48" rx="10" fill="url(#ng)"/>
+  <circle cx="25" cy="24" r="13" fill="#ffffff" opacity="0.22"/>
+  <path d="M18 30 L24 14 L30 26 L34 17" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="47" y="31" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="21" fill="#ffffff">Nagad</text>
+</svg>

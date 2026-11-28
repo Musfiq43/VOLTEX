@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 48">
+  <rect width="140" height="48" rx="10" fill="#E2136E"/>
+  <g transform="translate(12,8)">
+    <polygon points="16,2 28,14 18,18" fill="#ffffff" opacity="0.95"/>
+    <polygon points="18,18 28,14 24,29" fill="#fbcfe8"/>
+    <polygon points="4,12 16,2 18,18 10,24" fill="#ffffff" opacity="0.85"/>
+    <polygon points="10,24 18,18 14,31" fill="#f472b6"/>
+  </g>
+  <text x="48" y="31" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="21" fill="#ffffff">bKash</text>
+</svg>

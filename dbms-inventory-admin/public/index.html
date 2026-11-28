@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voltex — Tech, Workspace &amp; Lifestyle Store</title>
+  <link rel="stylesheet" href="/styles.css?v=4" />
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ==================== STOREFRONT VIEW ==================== -->
+  <div id="storeShell">
+    <!-- Top Sticky Header with Centered Search Bar -->
+    <header class="store-header">
+      <div class="header-inner">
+        <div class="brand" onclick="switchMode('store')">
+          <img src="/images/brands/voltex.svg" alt="Voltex Logo" class="voltex-logo" />
+          <div>
+            <div class="brand-title">Voltex</div>
+            <div class="brand-sub">Tech, Workspace &amp; Lifestyle Store</div>
+          </div>
+        </div>
+
+        <div class="header-search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="storeSearch" type="text" placeholder="Search 75+ products by name, SKU, or category..." oninput="onStoreSearchInput()" />
+          <button id="clearSearchBtn" class="clear-search hidden" onclick="clearStoreSearch()" title="Clear search">&times;</button>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn btn-glass btn-sm" onclick="openTrackModal()">
+            <span class="pulse-dot"></span> Track Order
+          </button>
+          <button class="btn btn-glass btn-sm" onclick="openSupportModal('help')">Help</button>
+          <button class="btn btn-primary btn-sm" onclick="switchMode('admin')">
+            Admin Panel &rarr;
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Animated Marquee Ticker -->
+    <div class="ticker-bar">
+      <div class="ticker-track">
+        <span>&#9889; Welcome to Voltex Store &bull; 75+ Curated Tech &amp; Workspace Products</span>
+        <span>&#128666; Express Delivery via Steadfast &amp; Pathao Courier Nationwide</span>
+        <span>&#128179; Instant Checkout with bKash, Nagad, Bank Transfer &amp; Visa</span>
+        <span>&#128737; 7-Day Easy Replacement &amp; Official Brand Warranty</span>
+        <span>&#9889; Welcome to Voltex Store &bull; 75+ Curated Tech &amp; Workspace Products</span>
+        <span>&#128666; Express Delivery via Steadfast &amp; Pathao Courier Nationwide</span>
+      </div>
+    </div>
+
+    <main class="store-container">
+      <!-- Featured Product Slideshow Showcase -->
+      <section class="slideshow-section">
+        <div class="hero-glow"></div>
+        <div class="hero-glow-2"></div>
+        <div id="heroSlideshow" class="slideshow-stage"></div>
+        <button class="slide-nav prev" onclick="stepSlide(-1)" aria-label="Previous slide">&#10094;</button>
+        <button class="slide-nav next" onclick="stepSlide(1)" aria-label="Next slide">&#10095;</button>
+        <div class="slide-bottom-bar">
+          <div id="slideDots" class="slide-dots"></div>
+          <div class="slide-progress"><div id="slideProgressFill" class="slide-progress-fill"></div></div>
+        </div>
+      </section>
+
+      <!-- Category Filter & Sort Toolbar -->
+      <section class="store-toolbar">
+        <div id="storeCategoryPills" class="pill-group"></div>
+        <div class="toolbar-right">
+          <span id="storeResultCount" class="muted"></span>
+          <select id="storeSort" onchange="renderStore(true)">
+            <option value="featured">Sort: Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="newest">Newest Arrivals</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Product Grid -->
+      <section id="storeGrid" class="product-grid"></section>
+
+      <!-- Pagination -->
+      <div id="storePagination" class="pagination-bar"></div>
+    </main>
+
+    <!-- Rich Support & Trust Footer -->
+    <footer class="store-footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:10px">
+            <img src="/images/brands/voltex.svg" alt="Voltex Logo" class="voltex-logo" />
+            <div>
+              <div class="brand-title">Voltex</div>
+              <div class="brand-sub">Tech, Workspace &amp; Lifestyle Store</div>
+            </div>
+          </div>
+          <p class="muted">Your trusted destination for mechanical keyboards, monitors, ergonomic chairs, networking gear, and studio audio across Bangladesh.</p>
+          <div class="trust-logos">
+            <img src="/images/brands/bkash.svg" alt="bKash" />
+            <img src="/images/brands/nagad.svg" alt="Nagad" />
+            <img src="/images/brands/bank.svg" alt="Bank" />
+            <img src="/images/brands/visa.svg" alt="Visa" />
+            <img src="/images/brands/steadfast.svg" alt="Steadfast" />
+            <img src="/images/brands/pathao.svg" alt="Pathao" />
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care &amp; Help</h4>
+          <button class="footer-link" onclick="openSupportModal('help')">Help Now / Live Support</button>
+          <button class="footer-link" onclick="openTrackModal()">Track Your Order</button>
+          <button class="footer-link" onclick="openSupportModal('warranty')">Warranty &amp; Return Policy</button>
+          <button class="footer-link" onclick="openSupportModal('delivery')">Delivery &amp; Payment FAQ</button>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Voltex</h4>
+          <a class="contact-pill" href="mailto:support@voltexstore.bd">
+            <span>&#9993;</span>
+            <div>
+              <small>Support Email</small>
+              <strong>support@voltexstore.bd</strong>
+            </div>
+          </a>
+          <button class="contact-pill whatsapp" onclick="openSupportModal('whatsapp')">
+            <span>&#128172;</span>
+            <div>
+              <small>WhatsApp Helpline</small>
+              <strong>+880 1700-000000</strong>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Voltex Store &bull; Dhaka, Bangladesh</span>
+        <button class="link-btn" onclick="switchMode('admin')">Admin Control Center &rarr;</button>
+      </div>
+    </footer>
+
+    <!-- Floating Quick Help Button -->
+    <button class="fab-help" onclick="openSupportModal('help')" title="Need Help?">
+      <span class="pulse-dot"></span> Help &amp; Support
+    </button>
+  </div>
+
+  <!-- ==================== ADMIN VIEW (EXECUTIVE CONSOLE) ==================== -->
+  <div id="adminShell" class="admin-shell hidden">
+    <section id="loginPanel" class="admin-login-screen">
+      <div class="login-topbar">
+        <button class="btn btn-glass btn-sm" onclick="switchMode('store')">&larr; Back to Voltex Store</button>
+      </div>
+      <div class="login-card-dark">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <img src="/images/brands/voltex.svg" alt="Voltex" class="voltex-logo sm" />
+          <span class="login-badge">VOLTEX ADMIN CONSOLE</span>
+        </div>
+        <h2>Sign In to Admin Panel</h2>
+        <p>Manage all 75+ Voltex products, stock levels, Steadfast/Pathao dispatches, and live SQL tables.</p>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="loginUser">Admin Username</label>
+            <input id="loginUser" type="text" value="admin" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPass">Password</label>
+            <input id="loginPass" type="password" value="admin123" required />
+          </div>
+          <div id="loginError" class="alert alert-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">Enter Admin Workspace</button>
+        </form>
+        <div class="demo-creds">Demo Credentials: <code>admin</code> / <code>admin123</code></div>
+      </div>
+    </section>
+
+    <div id="adminWorkspace" class="admin-workspace hidden">
+      <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+          <img src="/images/brands/voltex.svg" alt="Voltex" class="voltex-logo sm" />
+          <div>
+            <div class="sb-title">Voltex Admin</div>
+            <div class="sb-sub">smartstock_db</div>
+          </div>
+        </div>
+
+        <div class="sb-section">MANAGEMENT</div>
+        <button class="sb-btn active" data-tab="dashboard" onclick="switchAdminTab('dashboard')">Dashboard Overview</button>
+        <button class="sb-btn" data-tab="products" onclick="switchAdminTab('products')">Products &amp; Stock</button>
+        <button class="sb-btn" data-tab="orders" onclick="switchAdminTab('orders')">
+          Orders &amp; Courier <span id="pendingOrderBadge" class="nav-pill hidden">0</span>
+        </button>
+        <button class="sb-btn" data-tab="categories" onclick="switchAdminTab('categories')">Categories</button>
+        <button class="sb-btn" data-tab="suppliers" onclick="switchAdminTab('suppliers')">Suppliers</button>
+
+        <div class="sb-section">DATABASE &amp; SQL</div>
+        <button class="sb-btn" data-tab="sql" onclick="switchAdminTab('sql')">SQL Console &amp; ER</button>
+        <button class="sb-btn" data-tab="logs" onclick="switchAdminTab('logs')">Audit Log</button>
+
+        <div class="sb-footer">
+          <a class="btn btn-glass btn-full btn-sm" href="/api/export/sql" target="_blank">Download .SQL Backup</a>
+          <button class="btn btn-primary btn-full btn-sm" onclick="switchMode('store')">&larr; View Voltex Store</button>
+          <button class="btn btn-ghost-light btn-full btn-sm" onclick="logout()">Sign Out</button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <span class="admin-env-tag">VOLTEX ADMIN</span>
+            <span id="adminPageTitle" class="admin-page-title">Dashboard Overview</span>
+          </div>
+          <div class="admin-topbar-right">
+            <span class="db-pill"><span class="dot"></span>DB Connected</span>
+            <span id="adminBadge" class="admin-user-pill"></span>
+          </div>
+        </header>
+
+        <div class="admin-body">
+          <!-- TAB: DASHBOARD -->
+          <div id="tab-dashboard" class="tab-pane">
+            <div class="pane-header">
+              <div>
+                <h2>Operations &amp; DBMS Overview</h2>
+                <p class="muted">Live metrics across products, inventory valuation (৳), revenue, and courier fulfillment.</p>
+              </div>
+              <button class="btn btn-primary" onclick="switchAdminTab('products'); openProductModal();">+ Add New Item</button>
+            </div>
+            <div id="kpiGrid" class="kpi-grid"></div>
+            <div class="two-col">
+              <div class="card">
+                <h3>Inventory Value by Category</h3>
+                <div id="categoryBars" class="bars-list"></div>
+                <h3 style="margin-top:22px">Courier Dispatch Breakdown</h3>
+                <div id="courierBars" class="courier-pills-row"></div>
+              </div>
+              <div class="card">
+                <div class="card-head-inline">
+                  <h3>Low &amp; Out-of-Stock Alerts</h3>
+                  <button class="btn btn-glass btn-sm" onclick="switchAdminTab('products')">Manage Stock &rarr;</button>
+                </div>
+                <div id="lowStockTable"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: PRODUCTS -->
+          <div id="tab-products" class="tab-pane hidden">
+            <div class="pane-header">
+              <div>
+                <h2>Products &amp; Stock Control</h2>
+                <p class="muted">Add, edit, or remove products anytime (past orders remain safe via <code>ON DELETE SET NULL</code>).</p>
+              </div>
+              <div class="header-btn-group">
+                <button id="removeOutBtn" class="btn btn-danger hidden" onclick="removeAllOutOfStock()">Remove All Out-of-Stock</button>
+                <button class="btn btn-primary" onclick="openProductModal()">+ Add New Item</button>
+              </div>
+            </div>
+
+            <div class="toolbar compact">
+              <div class="search-box">
+                <input id="adminProductSearch" type="text" placeholder="Filter by product name or SKU..." oninput="renderAdminProducts()" />
+              </div>
+              <select id="adminProductStockFilter" onchange="renderAdminProducts()">
+                <option value="all">All Stock Levels</option>
+                <option value="in">In Stock (&gt; 5)</option>
+                <option value="low">Low Stock (1 - 5)</option>
+                <option value="out">Out of Stock (0)</option>
+              </select>
+              <select id="adminProductCatFilter" onchange="renderAdminProducts()">
+                <option value="0">All Categories</option>
+              </select>
+            </div>
+
+            <div class="card table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Supplier</th>
+                    <th>Price (৳)</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB: ORDERS & COURIER DELIVERY -->
+          <div id="tab-orders" class="tab-pane hidden">
+            <div class="pane-header">
+              <div>
+                <h2>Orders &amp; Courier Delivery</h2>
+                <p class="muted">Assign delivery partner (<strong>Steadfast</strong>, <strong>Pathao</strong>, etc.) and manage Pending / Shipped / Delivered status.</p>
+              </div>
+              <div id="orderStatusFilterPills" class="pill-group"></div>
+            </div>
+
+            <div class="card table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Payment</th>
+                    <th>Courier &amp; Tracking</th>
+                    <th>Delivery Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB: CATEGORIES -->
+          <div id="tab-categories" class="tab-pane hidden">
+            <div class="pane-header">
+              <div>
+                <h2>Categories</h2>
+                <p class="muted">Parent table referenced by <code>products.category_id</code> (ON DELETE RESTRICT).</p>
+              </div>
+            </div>
+            <div class="two-col-asym">
+              <div class="card">
+                <h3>Add Category</h3>
+                <form onsubmit="createCategory(event)">
+                  <div class="form-group">
+                    <label>Category Name *</label>
+                    <input id="catName" type="text" placeholder="e.g., Peripherals" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="catDesc" rows="3" placeholder="Short description..."></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-full">Add Category</button>
+                </form>
+              </div>
+              <div class="card table-card">
+                <table>
+                  <thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Items</th><th>Action</th></tr></thead>
+                  <tbody id="categoriesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: SUPPLIERS -->
+          <div id="tab-suppliers" class="tab-pane hidden">
+            <div class="pane-header">
+              <div>
+                <h2>Suppliers</h2>
+                <p class="muted">Parent table referenced by <code>products.supplier_id</code> (ON DELETE RESTRICT).</p>
+              </div>
+            </div>
+            <div class="two-col-asym">
+              <div class="card">
+                <h3>Add Supplier</h3>
+                <form onsubmit="createSupplier(event)">
+                  <div class="form-group"><label>Supplier Name *</label><input id="supName" type="text" required /></div>
+                  <div class="form-group"><label>Email (UNIQUE) *</label><input id="supEmail" type="email" required /></div>
+                  <div class="form-group"><label>Phone</label><input id="supPhone" type="text" /></div>
+                  <div class="form-group"><label>City</label><input id="supCity" type="text" /></div>
+                  <button type="submit" class="btn btn-primary btn-full">Add Supplier</button>
+                </form>
+              </div>
+              <div class="card table-card">
+                <table>
+                  <thead><tr><th>ID</th><th>Supplier</th><th>Email</th><th>City</th><th>Items</th><th>Action</th></tr></thead>
+                  <tbody id="suppliersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: SQL CONSOLE & ER -->
+          <div id="tab-sql" class="tab-pane hidden">
+            <div class="pane-header">
+              <div>
+                <h2>Live SQL Console &amp; ER Schema</h2>
+                <p class="muted">Run SQL queries directly against the live database or inspect table relationships.</p>
+              </div>
+              <a class="btn btn-glass" href="/api/export/sql" target="_blank">Export Live .SQL</a>
+            </div>
+            <div class="card">
+              <div class="preset-row">
+                <span class="muted">Sample Queries:</span>
+                <button class="chip" onclick="setSqlPreset('SHOW TABLES;')">SHOW TABLES</button>
+                <button class="chip" onclick="setSqlPreset('SELECT p.id, p.sku, p.name, c.name AS category, s.name AS supplier, p.price, p.stock_qty FROM products p INNER JOIN categories c ON p.category_id = c.id INNER JOIN suppliers s ON p.supplier_id = s.id ORDER BY p.id LIMIT 20;')">3-Table INNER JOIN</button>
+                <button class="chip" onclick="setSqlPreset('SELECT id, customer_name, product_name, payment_method, delivery_courier, tracking_code, delivery_status FROM orders ORDER BY id DESC;')">Orders &amp; Couriers</button>
+                <button class="chip" onclick="setSqlPreset('SELECT sku, name, price, stock_qty FROM products WHERE stock_qty <= 5 ORDER BY stock_qty ASC;')">Low Stock WHERE</button>
+                <button class="chip" onclick="setSqlPreset('SELECT COUNT(*) AS total_products, SUM(stock_qty) AS total_units FROM products;')">Inventory Aggregate</button>
+              </div>
+              <textarea id="sqlInput" class="sql-editor" rows="4">SELECT id, customer_name, product_name, payment_method, delivery_courier, tracking_code, delivery_status FROM orders ORDER BY id DESC;</textarea>
+              <div class="sql-actions">
+                <button class="btn btn-primary" onclick="runSqlQuery()">Execute SQL</button>
+                <span id="sqlStatus" class="muted"></span>
+              </div>
+              <div id="sqlResultWrap" class="sql-result-wrap"></div>
+            </div>
+
+            <h3 class="section-sub">Entity-Relationship (ER) Schema Explorer</h3>
+            <div id="schemaGrid" class="schema-grid"></div>
+          </div>
+
+          <!-- TAB: AUDIT LOGS -->
+          <div id="tab-logs" class="tab-pane hidden">
+            <div class="pane-header">
+              <div><h2>Database Audit Log</h2><p class="muted">Every INSERT, UPDATE, DELETE, and ORDER recorded with SQL preview.</p></div>
+            </div>
+            <div class="card table-card">
+              <table>
+                <thead><tr><th>ID</th><th>Action</th><th>Table</th><th>Record</th><th>SQL Statement</th><th>Actor</th><th>Time</th></tr></thead>
+                <tbody id="logsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: QUICK VIEW PRODUCT ==================== -->
+  <div id="quickViewModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg animate-pop">
+      <div class="modal-header">
+        <div>
+          <span id="qvCategory" class="hero-tag"></span>
+          <h3 id="qvTitle" style="margin-top:6px"></h3>
+        </div>
+        <button class="close-btn" onclick="closeQuickView()">&times;</button>
+      </div>
+      <div class="qv-grid">
+        <div class="prod-media qv-media">
+          <img id="qvBlurBg" class="prod-blur-bg" src="" alt="" />
+          <img id="qvImg" class="prod-img-main" src="" alt="" />
+        </div>
+        <div class="qv-info">
+          <div class="muted" id="qvMeta"></div>
+          <p id="qvDesc" style="margin:12px 0;color:#cbd5e1"></p>
+          <div class="qv-price" id="qvPrice"></div>
+          <div id="qvStockBadge" style="margin:10px 0 18px"></div>
+          <button id="qvOrderBtn" class="btn btn-primary btn-full btn-lg">Order Now &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT PRODUCT ==================== -->
+  <div id="productModal" class="modal-backdrop hidden">
+    <div class="modal-card animate-pop">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Add New Item</h3>
+        <button class="close-btn" onclick="closeProductModal()">&times;</button>
+      </div>
+      <form onsubmit="saveProduct(event)">
+        <input id="prodId" type="hidden" />
+        <div class="form-row">
+          <div class="form-group"><label>SKU (UNIQUE) *</label><input id="prodSku" type="text" placeholder="e.g., ELEC-204" required /></div>
+          <div class="form-group"><label>Item Name *</label><input id="prodName" type="text" placeholder="e.g., Wireless Mouse" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Category (FK) *</label><select id="prodCategory" required></select></div>
+          <div class="form-group"><label>Supplier (FK) *</label><select id="prodSupplier" required></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Price (৳ BDT) *</label><input id="prodPrice" type="number" step="1" min="0" placeholder="1490" required /></div>
+          <div class="form-group"><label>Stock Quantity *</label><input id="prodStock" type="number" min="0" placeholder="20" required /></div>
+        </div>
+        <div class="form-group">
+          <label>Product Image Preset / URL</label>
+          <select id="prodImagePreset" onchange="document.getElementById('prodImageUrl').value = this.value">
+            <option value="/images/products/p01.svg">Keyboard Studio Art</option>
+            <option value="/images/products/p02.svg">Monitor Studio Art</option>
+            <option value="/images/products/p03.svg">Gaming Mouse Art</option>
+            <option value="/images/products/p04.svg">Laptop Studio Art</option>
+            <option value="/images/products/p06.svg">Smartwatch Studio Art</option>
+            <option value="/images/products/p23.svg">Ergonomic Chair Art</option>
+            <option value="/images/products/p24.svg">Standing Desk Art</option>
+            <option value="/images/products/p37.svg">Notebook &amp; Pen Art</option>
+            <option value="/images/products/p51.svg">Wi-Fi Router Art</option>
+            <option value="/images/products/p64.svg">Studio Headphones Art</option>
+          </select>
+          <input id="prodImageUrl" type="text" style="margin-top:6px" placeholder="/images/products/p01.svg" />
+        </div>
+        <div class="form-group"><label>Description</label><textarea id="prodDesc" rows="2" placeholder="Item specifications..."></textarea></div>
+        <div id="prodError" class="alert alert-error hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-glass" onclick="closeProductModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to Database</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CHECKOUT & PAYMENT WINDOW ==================== -->
+  <div id="orderModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg animate-pop">
+      <div id="checkoutStep1">
+        <div class="modal-header">
+          <div><h3>Checkout &amp; Payment (BDT ৳)</h3><div class="muted">Select courier partner and pay securely</div></div>
+          <button class="close-btn" onclick="closeOrderModal()">&times;</button>
+        </div>
+
+        <form onsubmit="submitOrder(event)">
+          <input id="orderProdId" type="hidden" />
+          <div class="checkout-item-banner">
+            <div style="display:flex;align-items:center;gap:12px">
+              <img id="orderProdThumb" src="" alt="" class="checkout-thumb" />
+              <div>
+                <div id="orderProdName" class="order-prod-title"></div>
+                <div id="orderProdMeta" class="muted"></div>
+              </div>
+            </div>
+            <div class="checkout-total-pill">
+              <span>Total Payable</span>
+              <strong id="orderTotalBadge">৳0</strong>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label>Customer Name *</label><input id="orderCustomer" type="text" placeholder="Enter full name" required /></div>
+            <div class="form-group"><label>Phone Number *</label><input id="orderPhone" type="text" placeholder="017XXXXXXXX" required /></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group"><label>Quantity *</label><input id="orderQty" type="number" min="1" value="1" oninput="updateOrderTotal()" required /></div>
+            <div class="form-group"><label>Delivery Address *</label><input id="orderAddress" type="text" placeholder="House, Road, Area, City" required /></div>
+          </div>
+
+          <div class="form-group">
+            <label>Delivery Partner (Courier) *</label>
+            <div class="courier-grid">
+              <button type="button" class="courier-option active" data-courier="Steadfast" onclick="selectCourier('Steadfast')">
+                <img src="/images/brands/steadfast.svg" alt="Steadfast" class="brand-logo-chip" />
+                <span class="pay-sub">Nationwide 24-48h</span>
+              </button>
+              <button type="button" class="courier-option" data-courier="Pathao" onclick="selectCourier('Pathao')">
+                <img src="/images/brands/pathao.svg" alt="Pathao" class="brand-logo-chip" />
+                <span class="pay-sub">Express Parcel</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Select Payment Method *</label>
+            <div class="payment-grid">
+              <button type="button" class="pay-option active" data-method="bKash" onclick="selectPaymentMethod('bKash')">
+                <img src="/images/brands/bkash.svg" alt="bKash" class="brand-logo-chip" />
+                <span class="pay-sub">Mobile Wallet</span>
+              </button>
+              <button type="button" class="pay-option" data-method="Nagad" onclick="selectPaymentMethod('Nagad')">
+                <img src="/images/brands/nagad.svg" alt="Nagad" class="brand-logo-chip" />
+                <span class="pay-sub">Digital Wallet</span>
+              </button>
+              <button type="button" class="pay-option" data-method="Bank Transfer" onclick="selectPaymentMethod('Bank Transfer')">
+                <img src="/images/brands/bank.svg" alt="Bank Transfer" class="brand-logo-chip" />
+                <span class="pay-sub">Bank Transfer</span>
+              </button>
+              <button type="button" class="pay-option" data-method="Visa Card" onclick="selectPaymentMethod('Visa Card')">
+                <img src="/images/brands/visa.svg" alt="Visa Card" class="brand-logo-chip" />
+                <span class="pay-sub">Debit / Credit</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="paymentDynamicFields" class="payment-fields-box"></div>
+          <div id="orderError" class="alert alert-error hidden"></div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-glass" onclick="closeOrderModal()">Cancel</button>
+            <button id="payNowBtn" type="submit" class="btn btn-pay btn-lg">Pay Now</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 2: POST-PAYMENT RECEIPT WINDOW -->
+      <div id="checkoutStep2" class="hidden">
+        <div class="receipt-wrap">
+          <div class="success-check">
+            <svg viewBox="0 0 52 52">
+              <circle class="check-circle" cx="26" cy="26" r="24" fill="none" />
+              <path class="check-mark" fill="none" d="M14 27l7 7 16-16" />
+            </svg>
+          </div>
+          <h2>Payment Successful &amp; Order Confirmed!</h2>
+          <p class="muted">Saved to Voltex database. Status is <strong>Pending</strong> until dispatched.</p>
+          <div id="receiptDetails" class="receipt-card"></div>
+          <div class="modal-actions center">
+            <button type="button" class="btn btn-glass" onclick="window.print()">Print Receipt</button>
+            <button type="button" class="btn btn-glass" onclick="closeOrderModal(); openTrackModal();">Track Delivery</button>
+            <button type="button" class="btn btn-primary" onclick="closeOrderModal()">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TRACK ORDER ==================== -->
+  <div id="trackModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg animate-pop">
+      <div class="modal-header">
+        <div><h3>Track Order &amp; Courier Status</h3><div class="muted">Search by Order ID, Customer Name, or Tracking Code (SF-... / PTH-...)</div></div>
+        <button class="close-btn" onclick="closeTrackModal()">&times;</button>
+      </div>
+      <div class="toolbar compact">
+        <div class="search-box"><input id="trackSearchInput" type="text" placeholder="Enter Order ID, Name, or Tracking Code..." oninput="searchOrdersForTracking()" /></div>
+        <button class="btn btn-primary btn-sm" onclick="searchOrdersForTracking()">Search</button>
+      </div>
+      <div id="trackResultsWrap" class="track-results"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HELP & SUPPORT CENTER ==================== -->
+  <div id="supportModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg animate-pop">
+      <div class="modal-header">
+        <div><h3>Voltex Help &amp; Support Center</h3><div class="muted">24/7 Customer Assistance &bull; support@voltexstore.bd</div></div>
+        <button class="close-btn" onclick="closeSupportModal()">&times;</button>
+      </div>
+      <div class="pill-group" style="margin-bottom:14px">
+        <button class="pill active" data-sup="help" onclick="switchSupportTab('help')">Help Now</button>
+        <button class="pill" data-sup="whatsapp" onclick="switchSupportTab('whatsapp')">WhatsApp Chat</button>
+        <button class="pill" data-sup="warranty" onclick="switchSupportTab('warranty')">Warranty &amp; Returns</button>
+        <button class="pill" data-sup="delivery" onclick="switchSupportTab('delivery')">Delivery &amp; Payment</button>
+      </div>
+      <div id="supportBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CUSTOM CONFIRM DIALOG ==================== -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card animate-pop" style="max-width:440px">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirm Action</h3>
+        <button class="close-btn" onclick="resolveConfirm(false)">&times;</button>
+      </div>
+      <p id="confirmMessage" class="muted" style="margin:0 0 18px"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-glass" onclick="resolveConfirm(false)">Cancel</button>
+        <button type="button" class="btn btn-danger" onclick="resolveConfirm(true)">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js?v=4"></script>
+</body>
+</html>

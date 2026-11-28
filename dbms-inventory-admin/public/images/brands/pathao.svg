@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48">
+  <rect width="160" height="48" rx="10" fill="#E01E26"/>
+  <g transform="translate(13,10)">
+    <circle cx="13" cy="14" r="11" fill="#ffffff" opacity="0.2"/>
+    <path d="M9 22 V7 h7 a5 5 0 0 1 0 10 H9" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="44" y="30" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="19" fill="#ffffff">Pathao</text>
+</svg>
